@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create beautiful color palettes from characters, images, and creative themes.">
+    <title>Character Palette Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="site-header">
+        <a class="brand" href="#">
+            <span class="brand-mark">✦</span>
+            <span>Palette Studio</span>
+        </a>
+        <span class="header-label">A CREATIVE COLOR EXPERIENCE</span>
+    </header>
+
+    <main class="main-container">
+
+        <section class="hero">
+            <div class="hero-icon">✧</div>
+            <p class="eyebrow">YOUR IMAGINATION, IN COLOR</p>
+            <h1>Character Palette Studio</h1>
+            <p class="hero-description">
+                Turn your favorite characters and images into beautiful,
+                personalized color palettes.
+            </p>
+        </section>
+
+        <section class="workspace">
+            <div class="section-heading">
+                <span class="step-number">01</span>
+                <div>
+                    <h2>Find Your Inspiration</h2>
+                    <p>Search for a character or bring in your own image.</p>
+                </div>
+            </div>
+
+            <div class="search-card">
+                <label for="character-search">Search for a character</label>
+                <div class="search-row">
+                    <input type="text" id="character-search"
+                        placeholder="Try Miles Morales, Batman, or Elsa...">
+                    <button type="button" id="search-btn" class="primary-button">
+                        Search Images
+                    </button>
+                </div>
+                <p class="helper-text">
+                    Search opens image results in a new tab. Choose an image,
+                    save it, and upload it below.
+                </p>
+            </div>
+
+            <div class="divider-label">
+                <span>OR UPLOAD YOUR OWN</span>
+            </div>
+
+            <div class="upload-area" id="upload-area" tabindex="0"
+                role="button" aria-label="Choose an image or drag an image here">
+                <div class="upload-icon">↥</div>
+                <h3>Drag your image here</h3>
+                <p>Drop an image to automatically extract its colors.</p>
+                <label for="file-input" class="upload-button">Choose an Image</label>
+                <input type="file" id="file-input" accept="image/*" hidden>
+                <span class="file-note">PNG, JPG, JPEG, WEBP</span>
+            </div>
+
+            <div class="url-section">
+                <label for="image-url">Or use an image URL</label>
+                <div class="search-row">
+                    <input type="url" id="image-url" placeholder="Paste an image URL...">
+                    <button type="button" id="load-url-btn" class="secondary-button">
+                        Load Image
+                    </button>
+                </div>
+            </div>
+
+            <p id="search-status" class="status-message" role="status" aria-live="polite">
+                Ready when you are. Choose an image to begin.
+            </p>
+
+            <div id="found-image-preview" class="image-preview" hidden>
+                <div class="preview-heading">
+                    <span>SELECTED IMAGE</span>
+                    <span id="preview-status">Ready</span>
+                </div>
+                <img id="found-image" src=""
+                    alt="Selected image used to create the color palette">
+                <p id="found-image-title"></p>
+            </div>
+        </section>
+
+        <section class="workspace palette-workspace">
+            <div class="section-heading">
+                <span class="step-number">02</span>
+                <div>
+                    <h2>Your Color Palette</h2>
+                    <p>Your image becomes five unique HEX colors.</p>
+                </div>
+            </div>
+
+            <div class="palette-heading">
+                <div>
+                    <h3 id="palette-title">Your Palette Awaits</h3>
+                    <p id="palette-description">
+                        Upload an image to discover its colors.
+                    </p>
+                </div>
+                <span id="color-count" class="color-count">0 COLORS</span>
+            </div>
+
+            <div id="palette" class="palette-grid">
+                <div class="empty-palette">
+                    <span>✦</span>
+                    <p>Your colors will appear here</p>
+                </div>
+            </div>
+
+            <p class="palette-tip">
+                <span>✧</span> Select any color swatch to copy its HEX code.
+            </p>
+
+            <div class="palette-actions">
+                <button type="button" id="shuffle-btn" class="secondary-button">
+                    Shuffle Colors
+                </button>
+                <button type="button" id="variation-btn" class="secondary-button">
+                    Generate Variation
+                </button>
+            </div>
+        </section>
+
+        <section class="workspace theme-workspace">
+            <div class="section-heading">
+                <span class="step-number">03</span>
+                <div>
+                    <h2>Make It Your Own</h2>
+                    <p>Give your palette a creative atmosphere.</p>
+                </div>
+            </div>
+
+            <div class="theme-card">
+                <label for="theme-select">Choose a Creative Theme</label>
+                <select id="theme-select">
+                    <option value="">Original Colors</option>
+                    <option value="dark-fantasy">Dark Fantasy</option>
+                    <option value="ice-winter">Ice & Winter</option>
+                    <option value="nature">Nature</option>
+                    <option value="celestial">Celestial</option>
+                    <option value="ocean">Ocean</option>
+                    <option value="mythical">Mythical</option>
+                    <option value="pastel-dreams">Pastel Dreams</option>
+                    <option value="neon-lights">Neon Lights</option>
+                    <option value="royal-elegance">Royal Elegance</option>
+                    <option value="gothic">Gothic</option>
+                    <option value="sunset">Sunset</option>
+                    <option value="dreamy">Dreamy</option>
+                </select>
+                <p class="helper-text">
+                    Themes adjust the colors extracted from your image.
+                </p>
+
+                <div class="mood-section">
+                    <label for="mood-select">Choose a Color Mood</label>
+                    <select id="mood-select">
+                        <option value="">Original Mood</option>
+                        <option value="cool">Cool</option>
+                        <option value="warm">Warm</option>
+                        <option value="soft">Soft</option>
+                        <option value="bold">Bold</option>
+                        <option value="muted">Muted</option>
+                        <option value="vibrant">Vibrant</option>
+                        <option value="pastel">Pastel</option>
+                        <option value="earthy">Earthy</option>
+                    </select>
+                    <p class="helper-text">
+                        Moods change the feeling, intensity, and overall tone of your colors.
+                    </p>
+                </div>
+
+                <button type="button" id="generate-btn"
+                    class="primary-button theme-button">
+                    Apply Creative Theme
+                </button>
+            </div>
+
+            <div class="adjustment-card">
+                <div class="adjustment-heading">
+                    <h3>Fine-Tune Your Colors</h3>
+                    <button type="button" id="reset-btn" class="text-button">
+                        Reset Adjustments
+                    </button>
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-label">
+                        <label for="hue-slider">Hue</label>
+                        <span>Color tone</span>
+                    </div>
+                    <input type="range" id="hue-slider" min="-60" max="60" value="0">
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-label">
+                        <label for="saturation-slider">Saturation</label>
+                        <span>Color intensity</span>
+                    </div>
+                    <input type="range" id="saturation-slider" min="-50" max="50" value="0">
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-label">
+                        <label for="brightness-slider">Brightness</label>
+                        <span>Light and darkness</span>
+                    </div>
+                    <input type="range" id="brightness-slider" min="-40" max="40" value="0">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span class="footer-star">✦</span>
+        <p>Character Palette Studio</p>
+        <span>Find the colors behind every story.</span>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
